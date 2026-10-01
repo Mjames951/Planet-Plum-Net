@@ -43,7 +43,7 @@
 
 <h1>Admin Panel</h1>
 
-<div style="border: 1px solid black; padding: 20px; overflow: hidden;">
+<div style="border: 1px solid black; padding: 20px; overflow: hidden; display: none;">
     <h3 onclick="collapse('todo', this)">Todo List</h3>    
     <div id="todo">
     <a href="{% url 'addmodel' modelname='todosection' %}"><button>ADD CATEGORY</button></a><br><br>
@@ -125,9 +125,29 @@
     <div id="allorders" style="display: none;">
         <hr>
     <a href="{% url 'inpersonorder' %}"><button>add in person order</button></a><br>
+    <table>
+    <tr>
+        <th>date</th>
+        <th>item</th>
+        <th>name</th>
+        <th>email</th>
+    </tr>
     {% for order in allorders %}
-    {{order}}{{ order.cart.items.all.0 }}<br>
+    <tr>
+    <td>{{order}}</td>
+        <td>
+            {% for ite in order.cart.items.all %}
+            {% if not forloop.first %}
+             && 
+            {% endif %}
+            {{ ite }}{% endfor %}</td>
+        <td>{{ order.name }}</td>
+        <td>{{ order.email }}</td>
+</tr>
     {% endfor %}
+
+    </table>
+   
     </div>
 
     <div id="productcategories" style="display:none;">

@@ -52,7 +52,7 @@ def admin(request):
         'categories': categories,
         'shipping': shipping,
         'orders': orders,
-        'allorders': Order.objects.all().order_by('paid'),
+        'allorders': Order.objects.all().order_by('-created_at'),
         'authors': Author.objects.all(),
         'articlecategories': ArticleCategory.objects.all(),
         'todosections': PlumTodoSection.objects.all(),
@@ -81,6 +81,8 @@ def CRUD(request, modelname, id=None, parentid=None):
             except:
                 model = form.save(commit=False)
 
+            
+
             if parentid:
                 match modelname:
                     case 'subproduct':
@@ -97,6 +99,12 @@ def CRUD(request, modelname, id=None, parentid=None):
 
             match modelname:
                 case 'product':
+                    print("this a product")
+                    children = Product.objects.filter(parent=model)
+                    for child in children:
+                        child.price = model.price
+                        child.save()
+                    print(children)
                     categories = form.cleaned_data['categories']
                     model.categories.set(categories)
 

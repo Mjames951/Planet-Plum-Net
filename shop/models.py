@@ -117,7 +117,7 @@ class Order(models.Model):
     fulfilled = models.BooleanField(default=False)
     checkoutID = models.CharField(max_length=200, null=True)
     def __str__(self):
-        return f'FULFILLED: {self.fulfilled} PAID: {self.paid} ...created:{self.created_at}.'
+        return f'{self.created_at.strftime('%d/%m/%Y %H:%M')}.'
     
 class OrderAddress(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='address')
