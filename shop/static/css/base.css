@@ -6,6 +6,7 @@ html {
 
 body {
     padding: 0;
+    padding-top: 7rem;
     margin: 0;
     background-color: #6f63c0;
     margin-bottom: 5rem;
@@ -45,10 +46,6 @@ iframe {
     width:22.4rem;
     height:12.6rem;
     margin-top: .25rem;
-}
-
-.top-spacer {
-    height: 7rem;
 }
 
 .blue {
@@ -225,17 +222,6 @@ input {
         margin: 1rem auto 0.75rem;
         width: 55%;
         max-width: 750px;
-    }
-
-    .idx{
-        column-count: 2;
-        width: 97%;
-        margin: 0 auto 5rem;
-        overflow: hidden;
-    }
-    .idx .section {
-        width: 88%;
-        display: inline-block;
     }
 }
 

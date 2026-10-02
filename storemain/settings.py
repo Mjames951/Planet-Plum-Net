@@ -34,8 +34,9 @@ INSTALLED_APPS = [
     'storages',
     'users',
     'shop',
-    'plum',
+    'planetplum',
     'blog',
+    'colorfield',
     'django_extensions',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -82,7 +83,7 @@ if DEBUG:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / "db.sqlite3",
+            'NAME': BASE_DIR.parent / 'PlanetApplication' / "db.sqlite3",
         }
     }
 else:

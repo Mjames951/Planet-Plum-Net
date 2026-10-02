@@ -8,11 +8,14 @@ from django.utils import timezone
 from datetime import timedelta
 from django.utils.crypto import get_random_string
 from .tools import emailhandler
+from planetplum.models import Show
 stripe.api_key = settings.STRIPE_KEY
+
 
 def index(request):
     return render(request, 'index.html', {
-        'bubbles': Bubble.objects.all().order_by('order')
+        'bubbles': Bubble.objects.all().order_by('order'),
+        'shows': Show.objects.all(),
     })
 
 def about(request):

@@ -19,19 +19,6 @@ class Venue(models.Model):
     map = models.TextField(null=True, blank=True)
     def __str__(self):
         return self.name
-    def save(self, *args, **kwargs):
-        try:
-            # this is old instance
-            this = Venue.objects.get(id=self.id)
-            if this.image != self.image:
-                this.image.delete(save=False)
-        except: pass
-        try: 
-            self.map = re.sub('width="600" height="450"', 'style="width=100% height=5rem"', self.map)
-        except: pass
-        super().save(*args, **kwargs)
-    def get_absolute_url(self):
-        return reverse('venuepage', args=[self.slug])
 
 class Label(models.Model):
     name = models.CharField(max_length = 30, unique=True)
@@ -45,16 +32,6 @@ class Label(models.Model):
     slug = AutoSlugField(populate_from='name', overwrite=True, null=True)
     def __str__(self):
         return self.name
-    def save(self, *args, **kwargs):
-        try:
-            this = Label.objects.get(id=self.id)
-            if this.image != self.image:
-                this.image.delete(save=False)
-        except:
-            pass
-        super().save(*args, **kwargs)
-    def get_absolute_url(self):
-        return reverse('labelpage', args=[self.slug])
 
 class Band(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -68,16 +45,6 @@ class Band(models.Model):
     slug = AutoSlugField(populate_from='name', overwrite=True, null=True)
     def __str__(self):
         return self.name
-    def save(self, *args, **kwargs):
-        try:
-            this = Band.objects.get(id=self.id)
-            if this.image != self.image:
-                this.image.delete(save=False)
-        except:
-            pass
-        super().save(*args, **kwargs)
-    def get_absolute_url(self):
-        return reverse('bandpage', args=[self.slug])
 
 class Show(models.Model):
     approved = models.BooleanField(default=False)
@@ -97,16 +64,6 @@ class Show(models.Model):
         ordering = ["-date", "name"]
     def __str__(self):
         return f"{self.name}, {self.date}"
-    def save(self, *args, **kwargs):
-        try:
-            this = Show.objects.get(id=self.id)
-            if this.image != self.image:
-                this.image.delete(save=False)
-        except:
-            pass
-        super().save(*args, **kwargs)
-    def get_absolute_url(self):
-        return reverse('showpage', args=[self.slug])
 
 class BandLink(models.Model):
     name = models.CharField(max_length=30)
