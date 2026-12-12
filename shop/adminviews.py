@@ -20,7 +20,9 @@ Models = {
     'bubble': Bubble,
     'articlecategory': ArticleCategory,
     'todosection': PlumTodoSection,
-    'todo': PlumTodo
+    'todo': PlumTodo,
+    'plumband': PlumBand,
+    'plumshow': PlumShow,
 }
 
 Forms = {
@@ -34,7 +36,9 @@ Forms = {
     'bubble': BubbleForm,
     'articlecategory': ArticleCategoryForm,
     'todosection': TodoSectionForm,
-    'todo': TodoForm
+    'todo': TodoForm,
+    'plumband': PlumBandsForm,
+    'plumshow': PlumShowForm,
 }
 
 @login_required
@@ -43,7 +47,6 @@ def admin(request):
     products = Product.objects.filter(parent=None)
     categories = Category.objects.all()
     shipping = Shipping.objects.all()
-    unpaidOrders = Order.objects.filter(paid=False)
     orders = Order.objects.filter(paid=True, fulfilled=False)
     
     return render(request, "admin/admin.html", {
@@ -56,6 +59,8 @@ def admin(request):
         'authors': Author.objects.all(),
         'articlecategories': ArticleCategory.objects.all(),
         'todosections': PlumTodoSection.objects.all(),
+        'bands': PlumBand.objects.all(),
+        'shows': PlumShow.objects.all().order_by('-show__date'),
     })
 
 @login_required

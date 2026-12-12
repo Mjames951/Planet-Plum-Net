@@ -1,6 +1,16 @@
 from django import forms
 from .models import *
 
+class PlumBandsForm(forms.ModelForm):
+    class Meta:
+        model = PlumBand
+        fields = ['band']
+
+class PlumShowForm(forms.ModelForm):
+    class Meta: 
+        model = PlumShow
+        fields = ['show']
+
 class TodoSectionForm(forms.ModelForm):
     class Meta:
         model = PlumTodoSection

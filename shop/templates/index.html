@@ -8,12 +8,32 @@ Planet Plum! Omaha, NE | Label | Promoter | Publisher
 {% endblock %}
 {% block content %}
 
+<main>
+
+{% if shows.0 %}
 <div class="section">
     <h2>UPCOMING SHOWS</h2>
-    {% for show in shows %}
-        {{ show }}
+    {% for plumshow in shows %}
+        {% with plumshow.show as show %}
+
+        <h3>{{ show.date }}</h3>
+            {{ show.name }}
+            <div class="show-img">
+                <img src="{{ show.image.url }}" alt="show poster" loading="lazy">
+            </div>
+        {% endwith %}
     {% endfor %}
 </div>
+{% endif %}
+
+{% if bands.0 %}
+<div class="section">
+    <h2>BANDS</h2>
+    {% for band in bands %}
+        {{band}}
+    {% endfor %}
+</div>
+{% endif %}
 
 {% for bubble in bubbles%}
     <div class="section">
@@ -32,5 +52,6 @@ Planet Plum! Omaha, NE | Label | Promoter | Publisher
     <a href="{% url 'login' %}"><img src="{% static 'images/fish.png' %}"></a>
 </div>
 
+</main>
 
 {% endblock %}

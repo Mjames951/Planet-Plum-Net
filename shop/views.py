@@ -5,17 +5,19 @@ from .models import *
 from django.shortcuts import redirect, get_object_or_404
 from django.conf import settings
 from django.utils import timezone
-from datetime import timedelta
+from datetime import timedelta, datetime
 from django.utils.crypto import get_random_string
 from .tools import emailhandler
-from planetplum.models import Show
 stripe.api_key = settings.STRIPE_KEY
 
+def currentDate():
+    return (datetime.now() - timedelta(hours=5)).date()
 
 def index(request):
+    shows = PlumShow.objects.filter(show__date__gt=currentDate()).order_by('show__date')
     return render(request, 'index.html', {
         'bubbles': Bubble.objects.all().order_by('order'),
-        'shows': Show.objects.all(),
+        'shows': shows
     })
 
 def about(request):

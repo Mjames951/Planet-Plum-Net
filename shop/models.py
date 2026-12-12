@@ -1,7 +1,22 @@
 from django.db import models
 from django.urls import reverse_lazy
+from planetplum.models import Show, Band 
 
 adminURL = reverse_lazy('admin')
+
+class PlumBand(models.Model):
+    band = models.ForeignKey(Band, on_delete=models.CASCADE, related_name="band")
+    def __str__(self):
+        return self.band.name
+    def get_absolute_url(self):
+        return adminURL
+
+class PlumShow(models.Model):
+    show = models.ForeignKey(Show, on_delete=models.CASCADE, related_name="show")
+    def __str__(self):
+        return f"{self.show.date} - {self.show.name}"
+    def get_absolute_url(self):
+        return adminURL
 
 class PlumTodoSection(models.Model):
     name = models.CharField(max_length=128)

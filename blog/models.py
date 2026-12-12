@@ -1,12 +1,14 @@
 from django.db import models
 from django.urls import reverse, reverse_lazy
 from django.utils.text import slugify
+from django.conf import settings
 
 adminURL = reverse_lazy('admin')
 
 class Author(models.Model):
     name = models.CharField(max_length=255)
     image = models.ImageField(upload_to='authorimgs/', null=True, blank=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, related_name='user', on_delete=models.SET_NULL)
     def __str__(self):
         return self.name
     def get_absolute_url(self):
