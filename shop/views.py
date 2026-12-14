@@ -7,7 +7,7 @@ from django.conf import settings
 from django.utils import timezone
 from datetime import timedelta, datetime
 from django.utils.crypto import get_random_string
-from .tools import emailhandler
+from .tools import emailhandler, embedder
 stripe.api_key = settings.STRIPE_KEY
 
 def currentDate():
@@ -17,7 +17,22 @@ def index(request):
     shows = PlumShow.objects.filter(show__date__gt=currentDate()).order_by('show__date')
     return render(request, 'index.html', {
         'bubbles': Bubble.objects.all().order_by('order'),
-        'shows': shows
+        'shows': shows, 
+        'bands': PlumBand.objects.order_by('band__name'),
+    })
+
+def bands(request):
+    return render(request, 'bands.html', {
+        'bands': PlumBand.objects.order_by('band__name'),
+    })
+
+def bandpage(request, bandslug):
+    plumband = PlumBand.objects.get(band__slug=bandslug)
+    band = plumband.band
+    #embed = embedder.bandcamp(band.song) if band.song else ""
+    return render(request, 'bandpage.html', {
+        'plumband': plumband,
+        #'embed': embed
     })
 
 def about(request):

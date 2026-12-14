@@ -8,6 +8,10 @@ urlpatterns = [
     path('library/', articleviews.articleList, name='articlelist'),
     path('library/<category>/', articleviews.articleList, name='articlecategory'),
     path('about/', views.about, name='about'),
+
+    path('bands/', views.bands, name='bands'),
+    path('bands/<bandslug>/', views.bandpage, name='bandpage'),
+
     path('store/', views.store, name='storeall'),
     path('store/<category>/', views.store, name='store'),
     path('view/<productid>/', views.product, name='product'),

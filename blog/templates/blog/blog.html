@@ -4,7 +4,7 @@
 {{ article.title }}
 {% endblock %}
 {% block css %}
-<link href="{% static 'css/blog.css' %}" rel="stylesheet">
+<link href="{% static 'plum-css/blog.css' %}" rel="stylesheet">
 {% if article.image %}<meta name="og:image" content="{{ article.image.url }}">{% endif %}
 <meta name="og:url" content="https://planetplum.net{{ article.get_absolute_url }}">
 {% endblock %}

@@ -4,7 +4,7 @@
 Planet Plum! Omaha, NE | Label | Promoter | Publisher
 {% endblock %}
 {% block css %}
-<link href="{% static 'css/index.css' %}" rel="stylesheet">
+<link href="{% static 'plum-css/index.css' %}" rel="stylesheet">
 {% endblock %}
 {% block content %}
 
@@ -12,8 +12,9 @@ Planet Plum! Omaha, NE | Label | Promoter | Publisher
 
 {% if shows.0 %}
 <div class="section">
-    <h2>UPCOMING SHOWS</h2>
+    <h2>UPCOMING PLUM SHOWS</h2>
     {% for plumshow in shows %}
+    <hr style="width: 70%; margin: 1rem auto; height: 2px; background-color: black;">
         {% with plumshow.show as show %}
 
         <h3>{{ show.date }}</h3>
@@ -28,9 +29,13 @@ Planet Plum! Omaha, NE | Label | Promoter | Publisher
 
 {% if bands.0 %}
 <div class="section">
-    <h2>BANDS</h2>
-    {% for band in bands %}
-        {{band}}
+    <h2>PLUM BANDS</h2>
+    {% for boi in bands %}
+    {% with boi.band as band %}
+        <a href="{% url 'bandpage' bandslug=band.slug %}">
+            <p style="margin: 0.75rem 0;">{{ band.name }}</p>
+        </a> 
+        {% endwith %}
     {% endfor %}
 </div>
 {% endif %}
@@ -49,7 +54,7 @@ Planet Plum! Omaha, NE | Label | Promoter | Publisher
 
 <div class="section">
     <h1>Keep Plummin'</h1>
-    <a href="{% url 'login' %}"><img src="{% static 'images/fish.png' %}"></a>
+    <a href="{% url 'login' %}"><img src="{% static 'plum-images/fish.png' %}"></a>
 </div>
 
 </main>

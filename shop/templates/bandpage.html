@@ -1,0 +1,36 @@
+{% extends 'shop/messageBase.html' %}
+{% load static %}
+{% block title %}
+About Planet Plum, an Omaha, NE based Record Label, Promoter, and Publisher focused on the local scene.
+{% endblock %}
+{% block css %}
+<link href="{% static 'plum-css/blog.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block message %}
+{% with plumband.band as band %}
+
+<h1 style="font-size: 1.9rem;">{{ band.name }}</h1>
+
+<div class="below-name">
+<br>
+<div class="img-section">
+    <img src="{{ band.image.url }}"><br>
+</div>
+{% if band.links.all %}
+<div style="text-align: center; margin: .5rem 0 1rem;"><div style="display: inline-block;">
+    {% for link in band.links.all %}
+        <a href="{{ link.link }}" target="_blank"><h3 class="bandlink"><b>{{ link.name }}</b></h3></a>
+    {% endfor %}
+</div></div>
+{% else %}<br>
+{% endif %}
+{{ embed|safe }}
+<h3 style="margin-top: 1rem;">{{ band.description|linebreaksbr|urlizetrunc:50 }}</h3>
+<br>
+{% if band.email %}<p>contact: {{ band.email }}</p> {% endif %}
+
+
+{% endwith %}
+{% endblock %}
+

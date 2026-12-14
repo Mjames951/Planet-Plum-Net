@@ -1,11 +1,11 @@
 {% extends 'shop/storebase.html' %}
 {% load static %}
 {% block title %}{{ product.name }}{% endblock %}
-{% block css %}<link href="{% static 'css/product.css' %}" rel="stylesheet">{% endblock %}
+{% block css %}<link href="{% static 'plum-css/product.css' %}" rel="stylesheet">{% endblock %}
     
 {% block content %}
 <a href="{% url 'checkout' %}"><div class="menubutton cartbutton pconly">
-    <img class="cartbuttonimg" id='cartbuttonimg' src="{% static 'images/Cart.svg' %}">
+    <img class="cartbuttonimg" id='cartbuttonimg' src="{% static 'plum-images/Cart.svg' %}">
 </div></a>
 <div class="section product">
     <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">{{ product.name }}</h1>
